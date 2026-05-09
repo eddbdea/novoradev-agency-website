@@ -1,431 +1,145 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovoraDev</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Novora Development</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --green: #00CC44;
-      --dark: #1a1a1a;
-      --bg: #f0f2f5;
-      --muted: #777;
-      --border: #d8dade;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      font-family: 'Inter', sans-serif;
-      color: var(--dark);
-    }
-
-    /* NAV */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 48px;
-      background: var(--bg);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s;
-    }
-
-    nav.scrolled {
-      border-color: var(--border);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 40px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      font-family: 'Rubik Mono One', monospace;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--dark); }
-
-    .nav-cta {
-      background: var(--dark);
-      color: #fff;
-      border: none;
-      padding: 13px 26px;
-      font-family: 'Rubik Mono One', monospace;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.2s;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .nav-cta:hover { background: #333; }
-
-    /* HERO */
-    .hero {
-      height: calc(100vh - 69px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 48px;
-    }
-
-    .hero-title {
-      font-family: 'Rubik Mono One', monospace;
-      font-size: clamp(40px, 6.5vw, 86px);
-      font-weight: 400;
-      line-height: 1.1;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    .hero-title .highlight { color: var(--green); }
-
-    /* SECTIONS */
-    section {
-      padding: 100px 48px;
-    }
-
-    .section-label {
-      font-family: 'Rubik Mono One', monospace;
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 24px;
-    }
-
-    .section-title {
-      font-family: 'Rubik Mono One', monospace;
-      font-size: clamp(28px, 3.5vw, 48px);
-      font-weight: 400;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      line-height: 1.1;
-      max-width: 700px;
-    }
-
-    /* SERVICES */
-    #servicii {
-      border-top: 1px solid var(--border);
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1px;
-      margin-top: 60px;
-      border: 1px solid var(--border);
-    }
-
-    .service-card {
-      padding: 40px 36px;
-      background: var(--bg);
-      transition: background 0.2s;
-    }
-
-    .service-card:hover { background: #e8eaed; }
-
-    .service-num {
-      font-family: 'Rubik Mono One', monospace;
-      font-size: 11px;
-      color: var(--green);
-      letter-spacing: 0.12em;
-      margin-bottom: 24px;
-    }
-
-    .service-name {
-      font-family: 'Rubik Mono One', monospace;
-      font-size: 18px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 16px;
-    }
-
-    .service-desc {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    /* PORTFOLIO */
-    #portfolio {
-      border-top: 1px solid var(--border);
-    }
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1px;
-      margin-top: 60px;
-      border: 1px solid var(--border);
-    }
-
-    .portfolio-card {
-      background: var(--dark);
-      aspect-ratio: 4/3;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .portfolio-card:hover .portfolio-overlay {
-      opacity: 1;
-    }
-
-    .portfolio-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .portfolio-placeholder span {
-      font-family: 'Rubik Mono One', monospace;
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #444;
-    }
-
-    .portfolio-overlay {
-      position: absolute;
-      inset: 0;
-      background: var(--green);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .portfolio-overlay p {
-      font-family: 'Rubik Mono One', monospace;
-      font-size: 13px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--dark);
-    }
-
-    /* CONTACT */
-    #contact {
-      border-top: 1px solid var(--border);
-    }
-
-    .contact-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      margin-top: 60px;
-      align-items: start;
-    }
-
-    .contact-text {
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-top: 20px;
-    }
-
-    .contact-email {
-      display: inline-block;
-      margin-top: 28px;
-      font-family: 'Rubik Mono One', monospace;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      color: var(--dark);
-      text-decoration: none;
-      border-bottom: 2px solid var(--green);
-      padding-bottom: 4px;
-      transition: color 0.2s;
-    }
-
-    .contact-email:hover { color: var(--green); }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .contact-form input,
-    .contact-form textarea {
-      background: transparent;
-      border: 1px solid var(--border);
-      padding: 14px 16px;
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      color: var(--dark);
-      outline: none;
-      transition: border-color 0.2s;
-      width: 100%;
-      resize: none;
-    }
-
-    .contact-form input::placeholder,
-    .contact-form textarea::placeholder {
-      color: var(--muted);
-    }
-
-    .contact-form input:focus,
-    .contact-form textarea:focus {
-      border-color: var(--green);
-    }
-
-    .contact-form textarea { height: 130px; }
-
-    .form-submit {
-      background: var(--dark);
-      color: #fff;
-      border: none;
-      padding: 16px;
-      font-family: 'Rubik Mono One', monospace;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.2s;
-      width: 100%;
-    }
-
-    .form-submit:hover { background: #333; }
-
-    /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .footer-copy {
-      font-size: 12px;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 28px;
-    }
-
-    .footer-links a {
-      font-family: 'Rubik Mono One', monospace;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover { color: var(--dark); }
-
-    @media (max-width: 768px) {
-      nav { padding: 16px 24px; }
-      section { padding: 70px 24px; }
-      .hero { padding: 0 24px; }
-      .contact-inner { grid-template-columns: 1fr; gap: 40px; }
-      footer { flex-direction: column; gap: 16px; text-align: center; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body dir="ltr" spellcheck="false" style="direction: ltr; min-height: 901px;">
+<body>
 
-  <nav id="navbar">
-    <img src="logo.svg" alt="NovoraDev" width="46" height="46">
-    <div class="nav-links">
-      <a href="#servicii">Services</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#contact">Contact</a>
+  <!-- LANGUAGE PICKER OVERLAY -->
+  <div id="lang-overlay">
+    <div class="lang-logo">
+      <img src="logo.svg" alt="NovoraDev" width="40" height="40" />
+      <span class="lang-logo-wordmark">Novora Development</span>
     </div>
-    <a href="#contact" class="nav-cta">Contact</a>
+    <p class="lang-question">Choose your language / Alege limba</p>
+    <div class="lang-buttons">
+      <button class="lang-btn" onclick="setLang('en')">
+        <span class="lang-flag">🇬🇧</span>
+        <span class="lang-label">English</span>
+      </button>
+      <button class="lang-btn" onclick="setLang('ro')">
+        <span class="lang-flag">🇷🇴</span>
+        <span class="lang-label">Română</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-brand">
+      <img src="logo.svg" alt="Novora Development" width="34" height="34" />
+      <span class="nav-wordmark">Novora Development</span>
+    </div>
+    <div class="nav-links">
+      <a href="#servicii" data-key="nav-services">Services</a>
+      <a href="#portfolio" data-key="nav-portfolio">Portfolio</a>
+      <a href="#contact" data-key="nav-contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-lang">
+        <button id="nav-lang-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="nav-lang-ro" onclick="setLang('ro')">RO</button>
+      </div>
+      <a href="#contact" class="nav-cta" data-key="nav-cta">Contact</a>
+    </div>
+
+    <!-- Hamburger -->
+    <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#servicii" data-key="nav-services" onclick="closeMenu()">Services</a>
+    <a href="#portfolio" data-key="nav-portfolio" onclick="closeMenu()">Portfolio</a>
+    <a href="#contact" data-key="nav-contact" onclick="closeMenu()">Contact</a>
+    <div class="mobile-lang">
+      <button id="mob-lang-en" class="active" onclick="setLang('en')">🇬🇧 EN</button>
+      <button id="mob-lang-ro" onclick="setLang('ro')">🇷🇴 RO</button>
+    </div>
+    <a href="#contact" class="mobile-cta nav-cta" data-key="nav-cta" onclick="closeMenu()">Contact</a>
+  </div>
 
   <!-- HERO -->
   <section class="hero">
-    <h1 class="hero-title">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <h1 class="hero-title" id="hero-title">
       Making <span class="highlight">Software</span> Easy<br>
       For Small Businesses
     </h1>
+    <a href="#contact" class="hero-cta" id="hero-cta-btn">Get a Free Quote</a>
   </section>
 
   <!-- SERVICES -->
   <section id="servicii">
-    <p class="section-label">What We Do</p>
-    <h2 class="section-title">Web Development<br>Built For Growth</h2>
+    <p class="section-label" data-key="services-label">What We Do</p>
+    <h2 class="section-title" data-key="services-title">Web Development<br>Built For Growth</h2>
     <div class="services-grid">
       <div class="service-card">
         <p class="service-num">01</p>
-        <p class="service-name">Landing Pages</p>
-        <p class="service-desc">Fast, conversion-focused pages that represent your business professionally and turn visitors into customers.</p>
+        <p class="service-name" data-key="s1-name">Landing Pages</p>
+        <p class="service-desc" data-key="s1-desc">Fast, conversion-focused pages that represent your business professionally and turn visitors into customers.</p>
       </div>
       <div class="service-card">
         <p class="service-num">02</p>
-        <p class="service-name">Custom Websites</p>
-        <p class="service-desc">Fully custom websites tailored to your brand, built with clean code and optimized for performance.</p>
+        <p class="service-name" data-key="s2-name">Custom Websites</p>
+        <p class="service-desc" data-key="s2-desc">Fully custom websites tailored to your brand, built with clean code and optimized for performance.</p>
       </div>
       <div class="service-card">
         <p class="service-num">03</p>
-        <p class="service-name">Web Applications</p>
-        <p class="service-desc">Scalable web apps that automate your workflows and give your business a competitive edge.</p>
+        <p class="service-name" data-key="s3-name">Web Applications</p>
+        <p class="service-desc" data-key="s3-desc">Scalable web apps that automate your workflows and give your business a competitive edge.</p>
       </div>
     </div>
   </section>
 
   <!-- PORTFOLIO -->
   <section id="portfolio">
-    <p class="section-label">Our Work</p>
-    <h2 class="section-title">Selected Projects</h2>
+    <p class="section-label" data-key="portfolio-label">Our Work</p>
+    <h2 class="section-title" data-key="portfolio-title">Selected Projects</h2>
     <div class="portfolio-grid">
       <div class="portfolio-card">
         <div class="portfolio-placeholder"><span>Project 01</span></div>
-        <div class="portfolio-overlay"><p>Coming Soon</p></div>
+        <div class="portfolio-overlay"><p data-key="coming-soon">Coming Soon</p></div>
       </div>
       <div class="portfolio-card">
         <div class="portfolio-placeholder"><span>Project 02</span></div>
-        <div class="portfolio-overlay"><p>Coming Soon</p></div>
+        <div class="portfolio-overlay"><p data-key="coming-soon">Coming Soon</p></div>
       </div>
       <div class="portfolio-card">
         <div class="portfolio-placeholder"><span>Project 03</span></div>
-        <div class="portfolio-overlay"><p>Coming Soon</p></div>
+        <div class="portfolio-overlay"><p data-key="coming-soon">Coming Soon</p></div>
       </div>
     </div>
   </section>
 
   <!-- CONTACT -->
   <section id="contact">
-    <p class="section-label">Get In Touch</p>
+    <p class="section-label" data-key="contact-label">Get In Touch</p>
     <div class="contact-inner">
       <div>
-        <h2 class="section-title">Let's Build Something Together</h2>
-        <p class="contact-text">Have a project in mind? We'd love to hear about it. Send us a message and we'll get back to you within 24 hours.</p>
+        <h2 class="section-title" data-key="contact-title">Let's Build Something Together</h2>
+        <p class="contact-text" data-key="contact-text">Have a project in mind? We'd love to hear about it. Send us a message and we'll get back to you within 24 hours.</p>
         <a href="mailto:hello@novoradev.com" class="contact-email">hello@novoradev.com</a>
       </div>
       <div class="contact-form">
-        <input type="text" placeholder="Your Name">
-        <input type="email" placeholder="Your Email">
-        <input type="text" placeholder="Project Type">
-        <textarea placeholder="Tell us about your project..."></textarea>
-        <button class="form-submit">Send Message</button>
+        <input type="text" data-placeholder-key="form-name" placeholder="Your Name" />
+        <input type="email" data-placeholder-key="form-email" placeholder="Your Email" />
+        <input type="text" data-placeholder-key="form-project" placeholder="Project Type" />
+        <textarea data-placeholder-key="form-message" placeholder="Tell us about your project..."></textarea>
+        <button class="form-submit" data-key="form-submit">Send Message</button>
       </div>
     </div>
   </section>
@@ -434,9 +148,130 @@
   <footer>
     <p class="footer-copy">© 2026 NovoraDev. All rights reserved.</p>
     <div class="footer-links">
-      <a href="#servicii">Services</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#contact">Contact</a>
+      <a href="#servicii" data-key="nav-services">Services</a>
+      <a href="#portfolio" data-key="nav-portfolio">Portfolio</a>
+      <a href="#contact" data-key="nav-contact">Contact</a>
     </div>
   </footer>
-</body></html>
+
+  <script>
+    /* ── TRANSLATIONS ── */
+    const translations = {
+      en: {
+        'nav-services': 'Services',
+        'nav-portfolio': 'Portfolio',
+        'nav-contact': 'Contact',
+        'nav-cta': 'Contact',
+        'hero-title': 'Making <span class="highlight">Software</span> Easy<br>For Small Businesses',
+        'hero-cta': 'Get a Free Quote',
+        'services-label': 'What We Do',
+        'services-title': 'Web Development<br>Built For Growth',
+        's1-name': 'Landing Pages',
+        's1-desc': 'Fast, conversion-focused pages that represent your business professionally and turn visitors into customers.',
+        's2-name': 'Custom Websites',
+        's2-desc': 'Fully custom websites tailored to your brand, built with clean code and optimized for performance.',
+        's3-name': 'Web Applications',
+        's3-desc': 'Scalable web apps that automate your workflows and give your business a competitive edge.',
+        'portfolio-label': 'Our Work',
+        'portfolio-title': 'Selected Projects',
+        'coming-soon': 'Coming Soon',
+        'contact-label': 'Get In Touch',
+        'contact-title': "Let's Build Something Together",
+        'contact-text': "Have a project in mind? We'd love to hear about it. Send us a message and we'll get back to you within 24 hours.",
+        'form-name': 'Your Name',
+        'form-email': 'Your Email',
+        'form-project': 'Project Type',
+        'form-message': 'Tell us about your project...',
+        'form-submit': 'Send Message',
+      },
+      ro: {
+        'nav-services': 'Servicii',
+        'nav-portfolio': 'Portofoliu',
+        'nav-contact': 'Contact',
+        'nav-cta': 'Contact',
+        'hero-title': 'Software <span class="highlight">Simplu</span><br>Pentru Afaceri Mici',
+        'hero-cta': 'Obține o Ofertă Gratuită',
+        'services-label': 'Ce Facem',
+        'services-title': 'Dezvoltare Web<br>Pentru Creștere',
+        's1-name': 'Landing Pages',
+        's1-desc': 'Pagini rapide și orientate spre conversie care reprezintă profesional afacerea ta și transformă vizitatorii în clienți.',
+        's2-name': 'Website-uri Custom',
+        's2-desc': 'Website-uri complet personalizate, adaptate brandului tău, construite cu cod curat și optimizate pentru performanță.',
+        's3-name': 'Aplicații Web',
+        's3-desc': 'Aplicații web scalabile care îți automatizează fluxurile de lucru și îți oferă un avantaj competitiv.',
+        'portfolio-label': 'Munca Noastră',
+        'portfolio-title': 'Proiecte Selectate',
+        'coming-soon': 'În Curând',
+        'contact-label': 'Contactează-ne',
+        'contact-title': 'Să Construim Ceva Împreună',
+        'contact-text': 'Ai un proiect în minte? Ne-ar plăcea să aflăm despre el. Trimite-ne un mesaj și îți vom răspunde în 24 de ore.',
+        'form-name': 'Numele Tău',
+        'form-email': 'Email-ul Tău',
+        'form-project': 'Tipul Proiectului',
+        'form-message': 'Spune-ne despre proiectul tău...',
+        'form-submit': 'Trimite Mesajul',
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLang(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+
+      // Hide overlay
+      document.getElementById('lang-overlay').classList.add('hidden');
+
+      // Update html lang
+      document.documentElement.lang = lang;
+
+      // Update all data-key elements (innerHTML for html keys)
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if (t[key] !== undefined) el.innerHTML = t[key];
+      });
+
+      // Hero title (special — has HTML inside)
+      document.getElementById('hero-title').innerHTML = t['hero-title'];
+
+      // Hero CTA button text
+      const heroCta = document.getElementById('hero-cta-btn');
+      heroCta.childNodes[0].textContent = t['hero-cta'] + ' ';
+
+      // Placeholders
+      document.querySelectorAll('[data-placeholder-key]').forEach(el => {
+        const key = el.getAttribute('data-placeholder-key');
+        if (t[key] !== undefined) el.placeholder = t[key];
+      });
+
+      // Nav lang buttons active state
+      document.getElementById('nav-lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('nav-lang-ro').classList.toggle('active', lang === 'ro');
+      document.getElementById('mob-lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('mob-lang-ro').classList.toggle('active', lang === 'ro');
+    }
+
+    /* ── HAMBURGER ── */
+    function toggleMenu() {
+      const btn = document.getElementById('hamburger');
+      const menu = document.getElementById('mobile-menu');
+      btn.classList.toggle('open');
+      menu.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+
+    function closeMenu() {
+      document.getElementById('hamburger').classList.remove('open');
+      document.getElementById('mobile-menu').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ── SCROLL NAV BORDER ── */
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
+
+</body>
+</html>
