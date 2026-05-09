@@ -726,7 +726,7 @@ footer {
   .nav-links { display: none; }
   .nav-cta { display: none; }
   .nav-lang { display: none; }
-  .hamburger { display: flex; }
+  .hamburger { display: flex; grid-column: 3; justify-self: end; }
   .mobile-menu { display: flex; }
 
   /* Language overlay — fix for mobile */
